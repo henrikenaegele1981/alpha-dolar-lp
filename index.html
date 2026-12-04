@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Dólar · Busque uma renda extra em dólar sem sair do Brasil</title>
+<meta name="description" content="Copy Trade, automação e IA de análise para você operar dólar acompanhando um trader com mais de 8 anos de mercado. Entrada gratuita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050A18; --bg2:#0A1228; --panel:#0E1833; --line:#1C2A52;
+  --blue:#2F7BFF; --blue2:#5AA2FF; --cyan:#38BDF8; --green:#22C55E; --gold:#F5C451;
+  --text:#E8EEFF; --muted:#8C9AC0; --red:#F26B6B;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.display{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#1F5FE0);color:#fff;box-shadow:0 10px 30px -8px rgba(47,123,255,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(47,123,255,.85)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue2)}
+.muted{color:var(--muted)}
+section{position:relative}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(5,10,24,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(28,42,82,.6)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:900;letter-spacing:.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:18px;color:#fff}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-actions .btn{padding:10px 18px;font-size:14px;border-radius:10px}
+
+/* hero */
+.hero{padding:72px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(47,123,255,.28),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,4.3vw,56px);margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--blue2)}
+.hero p.lead{font-size:18px;color:#C3CDEB;max-width:560px}
+.hero .cta-row{margin:32px 0 14px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{font-size:14px;color:var(--muted)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:13px;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* hero visual */
+.stage{position:relative;height:520px}
+.note-card{position:absolute;width:300px;height:140px;border-radius:14px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);font-family:"JetBrains Mono",monospace;overflow:hidden}
+.note-card .big{font-family:"Inter Tight";font-weight:900;font-size:44px;line-height:1}
+.note-card .lbl{font-size:10px;letter-spacing:.16em;opacity:.8}
+.note-real{background:linear-gradient(135deg,#C9D6E8,#9FB3D1);color:#1A2A4A;top:40px;left:0;transform:rotate(-9deg);animation:floatA 6s ease-in-out infinite}
+.note-usd{background:linear-gradient(135deg,#1E6B45,#0F4A2E);color:#D9F7E5;top:110px;left:60px;transform:rotate(-3deg);animation:floatB 7s ease-in-out infinite;border:1px solid rgba(255,255,255,.12)}
+.note-card .seal{position:absolute;right:16px;top:16px;width:58px;height:58px;border-radius:50%;border:2px solid currentColor;opacity:.35;display:grid;place-items:center;font-family:"Inter Tight";font-weight:900;font-size:22px}
+.note-card .serial{position:absolute;left:18px;bottom:14px;font-size:10px;letter-spacing:.12em;opacity:.7}
+.phone{position:absolute;right:10px;top:20px;width:250px;height:480px;border-radius:36px;background:#0B1226;border:8px solid #18223F;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px #273563;transform:rotate(5deg);animation:floatC 8s ease-in-out infinite;overflow:hidden}
+.phone .screen{padding:20px 14px;height:100%;background:linear-gradient(180deg,#0B1530,#071023)}
+.phone .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:12px}
+.phone .pair{font-family:"JetBrains Mono";font-weight:700;font-size:15px}
+.phone .live{font-size:10px;color:var(--green);display:flex;align-items:center;gap:6px}
+.phone .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+.chart{width:100%;height:150px;border-radius:12px;background:rgba(47,123,255,.06);border:1px solid var(--line)}
+.chart path.line{fill:none;stroke:var(--blue2);stroke-width:2.2;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 3.2s ease forwards .4s}
+.chart line.stop{stroke:var(--red);stroke-dasharray:4 4;stroke-width:1.2}
+.chart line.alvo{stroke:var(--green);stroke-dasharray:4 4;stroke-width:1.2}
+.chart text{font-family:"JetBrains Mono";font-size:8px}
+.checks{margin-top:14px;display:grid;gap:8px}
+.check{display:flex;align-items:center;gap:10px;font-size:12px;padding:10px 12px;border-radius:10px;background:#0F1A38;border:1px solid var(--line);opacity:0;transform:translateY(8px);animation:pop .5s ease forwards}
+.check b{color:var(--green);font-size:14px}
+.check:nth-child(1){animation-delay:1.2s}.check:nth-child(2){animation-delay:1.8s}.check:nth-child(3){animation-delay:2.4s}
+.stamp{position:absolute;right:215px;bottom:70px;transform:rotate(-14deg) scale(2.2);opacity:0;border:3px solid var(--green);color:var(--green);font-family:"Inter Tight";font-weight:900;font-size:16px;letter-spacing:.06em;padding:8px 14px;border-radius:10px;background:rgba(5,10,24,.85);text-align:center;line-height:1.1;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards 3.2s;z-index:5}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes stamp{to{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes floatA{50%{transform:rotate(-9deg) translateY(-10px)}}
+@keyframes floatB{50%{transform:rotate(-3deg) translateY(8px)}}
+@keyframes floatC{50%{transform:rotate(5deg) translateY(-12px)}}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:var(--blue);transform:translateY(-3px)}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:rgba(47,123,255,.14);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.feat h3{font-size:17px;text-transform:none;letter-spacing:0;font-weight:800;margin-bottom:6px}
+.feat p{font-size:14px;color:var(--muted)}
+
+/* blocks */
+.block{padding:110px 0}
+.block h2{font-size:clamp(32px,4.4vw,54px);margin:18px 0 18px}
+.block .sub{font-size:18px;color:#C3CDEB;max-width:680px}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#16244B,#0A1228);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.portrait .bgph{position:absolute;inset:-30px;background:url(paulo_perfil.jpg) center/cover;filter:blur(28px) brightness(.45) saturate(1.1)}
+.portrait .id{position:relative;z-index:1;text-align:center}
+.portrait .av{width:150px;height:150px;border-radius:50%;background:url(paulo_perfil.jpg) center/cover;border:4px solid var(--blue);box-shadow:0 0 0 8px rgba(47,123,255,.18),0 20px 50px -10px rgba(0,0,0,.8);margin:0 auto 18px}
+.portrait .nm{font-family:"Inter Tight";font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;gap:8px}
+.portrait .vf{width:20px;height:20px;border-radius:50%;background:#3897F0;display:inline-grid;place-items:center;font-size:12px;color:#fff}
+.portrait .at{color:#C3CDEB;font-size:15px;margin-top:2px}
+.portrait .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(0deg,rgba(5,10,24,.95),transparent);font-size:13px;color:var(--muted)}
+.portrait .tag{position:absolute;z-index:2;top:16px;left:16px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;color:var(--cyan);background:rgba(5,10,24,.7);padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+blockquote{font-family:"Inter Tight";font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.25;margin:20px 0 22px}
+blockquote::before{content:"“";color:var(--blue2)}
+blockquote::after{content:"”";color:var(--blue2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{border-top:1px solid var(--line);padding-top:14px}
+.stat b{font-family:"Inter Tight";font-weight:900;font-size:34px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* compare */
+.compare{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.compare .row{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line)}
+.compare .row:first-child{border-top:0;background:#0C1530;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.compare .row>div{padding:18px 22px;font-size:15px}
+.compare .row>div:nth-child(2){color:var(--muted)}
+.compare .row>div:nth-child(3){background:rgba(47,123,255,.07);font-weight:600}
+.compare .row:first-child>div:nth-child(3){color:var(--blue2)}
+.truths{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.truth{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.truth h3{font-size:22px;margin-bottom:12px}
+.truth p{color:#C3CDEB;font-size:15px}
+.truth .n{font-family:"JetBrains Mono";font-size:12px;color:var(--cyan);margin-bottom:12px;display:block}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.calc-box{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px}
+.calc label{font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
+.field{display:flex;align-items:center;background:#081129;border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 18px;transition:border-color .2s}
+.field:focus-within{border-color:var(--blue)}
+.field span{font-family:"Inter Tight";font-weight:800;font-size:24px;color:var(--muted)}
+.field input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-family:"Inter Tight";font-weight:800;font-size:30px;padding:12px;width:100%;min-width:0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{background:#0A1430;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.quick button:hover{border-color:var(--blue2)}
+.result{margin-top:24px;padding-top:22px;border-top:1px dashed var(--line)}
+.result .usd{font-family:"Inter Tight";font-weight:900;font-size:clamp(44px,5vw,64px);color:var(--green);line-height:1}
+.result .src{font-size:12px;color:var(--muted);margin-top:8px}
+.bars{display:grid;gap:22px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.bar-row .top b{font-family:"Inter Tight";font-weight:900;font-size:22px}
+.bar{height:16px;border-radius:999px;background:#0A1430;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.b1 i{background:linear-gradient(90deg,#3D6BD8,var(--blue2))}
+.bar.b2 i{background:linear-gradient(90deg,#B44,var(--red))}
+.calc-close{margin-top:24px;font-size:17px;font-weight:600}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column}
+.pillar .tag{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--cyan)}
+.pillar h3{font-size:24px;margin:10px 0 12px}
+.pillar p{color:#C3CDEB;font-size:15px;margin-bottom:18px}
+.pillar ul{list-style:none;display:grid;gap:10px;margin-top:auto}
+.pillar li{font-size:14px;display:flex;gap:10px}
+.pillar li::before{content:"✓";color:var(--green);font-weight:800}
+
+/* moment selector */
+.moments{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 30px}
+.moment{background:#0A1430;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:12px 20px;font-size:15px;cursor:pointer;transition:all .2s;font-family:Inter}
+.moment.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.path{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px;position:relative;transition:all .35s;display:flex;flex-direction:column}
+.path.hl{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 30px 60px -30px rgba(47,123,255,.6);transform:translateY(-4px)}
+.path.dim{opacity:.55}
+.path .badge{position:absolute;top:-12px;left:28px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;opacity:0;transition:opacity .3s}
+.path.hl .badge{opacity:1}
+.path .kind{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.path h3{font-size:34px;margin:8px 0 6px}
+.path .price{font-family:"Inter Tight";font-weight:800;font-size:18px;color:var(--green);margin-bottom:14px}
+.path .for{color:#C3CDEB;margin-bottom:20px}
+.path ul{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.path li{display:flex;gap:10px;font-size:15px}
+.path li::before{content:"✓";color:var(--green);font-weight:800}
+.path .btn{margin-top:auto;justify-content:center}
+
+/* trust */
+.trust{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#0E1B40,#0A1228);border:1px solid var(--line);border-radius:28px;padding:44px}
+.shield{width:130px;height:130px;border-radius:50%;border:3px solid var(--green);display:grid;place-items:center;text-align:center;font-family:"Inter Tight";font-weight:900;color:var(--green);font-size:15px;line-height:1.1;transform:rotate(-8deg)}
+.trust h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px}
+.trust ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:16px}
+.trust li{display:flex;gap:10px;font-size:15px}
+.trust li::before{content:"●";color:var(--green);font-size:10px;margin-top:6px}
+
+/* steps */
+.steps{margin-top:44px;display:grid;gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--blue),var(--cyan),var(--green))}
+.step{display:grid;grid-template-columns:56px 1fr;gap:22px;padding:18px 0}
+.step .num{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font-family:"Inter Tight";font-weight:900;font-size:22px;position:relative;z-index:1}
+.step h3{font-size:20px;text-transform:none;letter-spacing:0;font-weight:800;margin:6px 0 4px}
+.step p{color:#C3CDEB;font-size:15px;max-width:620px}
+
+/* faq */
+.faq{margin-top:40px;display:grid;gap:10px;max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 24px;transition:border-color .2s}
+details[open]{border-color:var(--blue)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue2);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:#C3CDEB}
+
+/* final */
+.final{text-align:center;padding:120px 0}
+.final h2{font-size:clamp(36px,5vw,62px);margin:16px auto 18px;max-width:900px}
+.final .cta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--muted)}
+footer .risk{margin-top:12px;font-style:italic}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* mobile */
+@media(max-width:900px){
+  .hero-grid,.about,.calc,.paths,.trust{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .pillars,.truths{grid-template-columns:1fr}
+  .stage{height:440px;max-width:420px;margin:0 auto;width:100%}
+  .phone{width:210px;height:410px;right:0}
+  .note-card{width:240px;height:120px}
+  .note-card .big{font-size:36px}
+  .trust{padding:30px}.trust ul{grid-template-columns:1fr}
+  .shield{width:100px;height:100px;font-size:12px}
+  .block{padding:80px 0}
+  .portrait{aspect-ratio:auto;padding:56px 0 76px}
+  .nav-actions .btn-ghost{display:none}
+}
+@media(max-width:560px){
+  .features{grid-template-columns:1fr}
+  .compare .row>div{padding:14px 12px;font-size:13px}
+  .compare .row:first-child{font-size:10px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat b{font-size:24px}
+  .hero{padding-top:44px}
+  .stage{height:400px}
+  .phone{width:190px;height:380px}
+  .note-card{width:210px;height:110px}
+  .phone .screen{padding:16px 10px}
+  .chart{height:100px}
+  .check{font-size:10.5px;padding:7px 8px;gap:6px}
+  .stamp{right:auto;left:0;bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.check{opacity:1;transform:none}.stamp{opacity:1;transform:rotate(-14deg)}.chart path.line{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="logo-mark">α</span><span>ALPHA DÓLAR<small>by Villar Capital</small></span></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="https://app.alphadolar.com/auth">Entrar</a>
+      <a class="btn btn-primary" href="https://app.alphadolar.com/auth">Criar conta grátis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Renda extra em dólar, sem sair do Brasil</span>
+        <h1>Busque uma renda extra em dólar sem sair do Brasil. <em>Mesmo que você nunca tenha operado.</em></h1>
+        <p class="lead">Copy Trade, automação e IA de análise para você operar dólar acompanhando um trader com mais de 8 anos de mercado. Você vê cada operação e entende o que está acontecendo.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://app.alphadolar.com/auth">Criar minha conta grátis →</a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="note">Entrada gratuita. Seu dinheiro fica na corretora, em seu nome.</p>
+        <div class="proof">
+          <span>Trader há mais de 8 anos</span>
+          <span>Villar Capital · Resende/RJ</span>
+          <span>11,5 mil seguidores no Instagram</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-label="Ilustração: nota de real, nota de dólar e celular com o Copy Trade conectado">
+        <div class="note-card note-real">
+          <div class="lbl">BANCO CENTRAL DO BRASIL</div>
+          <div class="big">R$</div>
+          <div class="seal">R</div>
+          <div class="serial">REAL · BRL · 2026</div>
+        </div>
+        <div class="note-card note-usd">
+          <div class="lbl">UNITED STATES · DOLLAR</div>
+          <div class="big">US$</div>
+          <div class="seal">$</div>
+          <div class="serial">USD · RENDA EM DÓLAR</div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="top"><span>Alpha Dólar</span><span class="live">ao vivo</span></div>
+            <div class="pair">EUR/USD</div>
+            <div class="muted" style="font-size:11px;margin-bottom:10px">Copy Trade · conta na corretora</div>
+            <svg class="chart" viewBox="0 0 220 150" preserveAspectRatio="none">
+              <line class="alvo" x1="0" y1="28" x2="220" y2="28"/><text x="168" y="22" fill="#22C55E">ALVO</text>
+              <line class="stop" x1="0" y1="118" x2="220" y2="118"/><text x="170" y="132" fill="#F26B6B">STOP</text>
+              <path class="line" d="M0 100 L18 92 L32 98 L48 84 L62 88 L80 70 L96 76 L112 62 L128 66 L146 52 L160 58 L178 44 L196 48 L220 36"/>
+            </svg>
+            <div class="checks">
+              <div class="check"><b>✓</b> Operação copiada</div>
+              <div class="check"><b>✓</b> Stop definido antes da entrada</div>
+              <div class="check"><b>✓</b> Alvo definido antes da entrada</div>
+            </div>
+          </div>
+        </div>
+        <div class="stamp">COPY TRADE<br>CONECTADO</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat rv"><div class="ic">⇄</div><h3>Copy Trade 24h</h3><p>Você acompanha as operações sem ficar na frente da tela.</p></div>
+      <div class="feat rv"><div class="ic">⚙</div><h3>Automação</h3><p>A regra de entrada e saída já vem definida. Nada de decidir no emocional.</p></div>
+      <div class="feat rv"><div class="ic">◎</div><h3>IA de análise e execução</h3><p>A leitura do gráfico feita por ferramenta, explicada de um jeito simples.</p></div>
+      <div class="feat rv"><div class="ic">●</div><h3>Lives ao vivo</h3><p>Você vê o Paulo operar e tira dúvida na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM CONDUZ -->
+<section class="block alt">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <span class="tag">DO MORRO AO MERCADO</span>
+      <div class="bgph"></div>
+      <div class="id">
+        <div class="av" role="img" aria-label="Foto do Paulo Villarinho"></div>
+        <div class="nm">Paulo Villarinho <span class="vf">✓</span></div>
+        <div class="at">@opaulovillarinho</div>
+      </div>
+      <div class="cap">Trader de dólar há mais de 8 anos</div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Quem está do outro lado</span>
+      <blockquote>Eu morei no morro e andava a pé pela cidade. O mercado me deu outro caminho, e hoje eu mostro esse caminho para quem está começando, sem atalho e sem promessa.</blockquote>
+      <p class="muted" style="font-size:16px">Paulo Villarinho é trader de dólar há mais de 8 anos, pai, empresário e fundador da Villar Capital. Criou o Alpha Dólar para quem nunca operou conseguir entender o mercado e buscar uma renda em dólar com método e gestão de risco.</p>
+      <div class="stats">
+        <div class="stat"><b>8+</b><span>anos operando dólar</span></div>
+        <div class="stat"><b>11,5 mil</b><span>seguidores no Instagram</span></div>
+        <div class="stat"><b>Ao vivo</b><span>lives operando com você</span></div>
+      </div>
+      <p style="margin-top:22px;font-size:14px"><a href="https://instagram.com/opaulovillarinho" style="color:var(--blue2)">Acompanhe os bastidores no Instagram @opaulovillarinho →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE NINGUÉM TE CONTA -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow rv">Antes de começar</span>
+    <h2 class="rv">Operar sozinho, sem método, sai caro.</h2>
+    <p class="sub rv">A maioria das pessoas que perde dinheiro no mercado não perde por falta de vontade. Perde porque opera sem regra, sem tempo e sem ninguém do lado.</p>
+
+    <div class="compare rv">
+      <div class="row"><div></div><div>Sozinho</div><div>Com o Alpha Dólar</div></div>
+      <div class="row"><div>Análise</div><div>Você sozinho no gráfico</div><div>IA de análise + trader com 8 anos</div></div>
+      <div class="row"><div>Tempo de tela</div><div>Horas por dia</div><div>Copy Trade, inclusive 24h</div></div>
+      <div class="row"><div>Gestão de risco</div><div>No emocional</div><div>Regra definida antes da entrada</div></div>
+      <div class="row"><div>Aprendizado</div><div>Vídeo solto no YouTube</div><div>Lives ao vivo com o Paulo</div></div>
+      <div class="row"><div>Para começar</div><div>Curso pago</div><div>Entrada gratuita</div></div>
+    </div>
+
+    <div class="truths">
+      <div class="truth rv"><span class="n">01</span><h3>Renda em dólar não é dinheiro fácil.</h3><p>Operar envolve risco de perda. Quem te promete lucro garantido está mentindo, e aqui ninguém vai te prometer isso.</p></div>
+      <div class="truth rv"><span class="n">02</span><h3>Pediram Pix na conta de alguém? É golpe.</h3><p>No Alpha, o depósito é feito na corretora, em seu nome. A gente nunca pede dinheiro na nossa conta.</p></div>
+      <div class="truth rv"><span class="n">03</span><h3>Acertar todas não existe.</h3><p>Dá para errar 6 de cada 10 operações e terminar no positivo, desde que o ganho seja maior que a perda. Isso se chama gestão de risco, e é ela que a gente ensina primeiro.</p></div>
+      <div class="truth rv"><span class="n">04</span><h3>Não é para o dinheiro do aluguel.</h3><p>Comece com o que você pode deixar no mercado sem apertar as contas do mês. Se agora não é o seu momento, a gente vai te dizer.</p></div>
+    </div>
+    <div style="margin-top:36px" class="rv"><a class="btn btn-primary" href="https://app.alphadolar.com/auth">Quero começar do jeito certo →</a></div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="block alt" id="calculadora">
+  <div class="wrap">
+    <span class="eyebrow rv">Faça o teste</span>
+    <h2 class="rv">Quanto o seu salário vale em dólar?</h2>
+    <p class="sub rv">Digite quanto você recebe por mês e veja o que esse dinheiro vale na moeda mais forte do mundo.</p>
+
+    <div class="calc">
+      <div class="calc-box rv">
+        <label for="sal">Seu salário (ou sua renda mensal)</label>
+        <div class="field"><span>R$</span><input id="sal" inputmode="numeric" autocomplete="off" value="1.621"></div>
+        <div class="quick">
+          <button data-v="1621">Salário mínimo</button>
+          <button data-v="2500">R$ 2.500</button>
+          <button data-v="3500">R$ 3.500</button>
+          <button data-v="5000">R$ 5.000</button>
+        </div>
+        <div class="result">
+          <div class="muted" style="font-size:14px">Hoje isso vale</div>
+          <div class="usd" id="usd">US$ —</div>
+          <div class="src" id="src">Buscando a cotação do dólar…</div>
+          <div class="src" id="manual" style="display:none">Não consegui buscar a cotação agora. Digite a do dia:
+            <input id="rate" inputmode="decimal" placeholder="ex.: 5,40" style="margin-left:6px;width:80px;background:#081129;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 8px">
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-box rv">
+        <div class="muted" style="font-size:14px;margin-bottom:18px">O salário mínimo em dólar</div>
+        <div class="bars">
+          <div class="bar-row"><div class="top"><span>2010 · R$ 510</span><b>US$ 290</b></div><div class="bar b1"><i data-w="100"></i></div></div>
+          <div class="bar-row"><div class="top"><span>Hoje · R$ 1.621</span><b id="minHoje">US$ —</b></div><div class="bar b2"><i id="barHoje" data-w="0"></i></div></div>
+        </div>
+        <p class="muted" id="minTxt" style="font-size:14px;margin-top:18px">Em reais, o salário mínimo mais que triplicou. Em dólar, ficou praticamente no mesmo lugar.</p>
+        <p class="calc-close">Quem recebe só em real vê o poder de compra cair. Por isso faz sentido buscar uma parte da renda em dólar.</p>
+        <a class="btn btn-primary" style="margin-top:22px" href="https://app.alphadolar.com/auth">Quero buscar minha renda em dólar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ TEM -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow rv">Depois do cadastro</span>
+    <h2 class="rv">Você opera dólar sem precisar ser trader.</h2>
+    <p class="sub rv">Três ferramentas trabalhando juntas, para você entender o que está acontecendo com o seu dinheiro.</p>
+    <div class="pillars">
+      <div class="pillar rv"><span class="tag">COPY TRADE</span><h3>Você acompanha quem opera há 8 anos.</h3><p>Suas operações seguem as do trader, na sua conta da corretora.</p>
+        <ul><li>Cada entrada e cada saída à vista</li><li>Funciona inclusive 24h</li><li>Conta no seu nome</li></ul></div>
+      <div class="pillar rv"><span class="tag">AUTOMAÇÃO E IA</span><h3>A ferramenta lê o gráfico por você.</h3><p>A análise e a execução seguem uma regra definida. Você não precisa decidir no susto.</p>
+        <ul><li>IA de análise e execução</li><li>Stop e alvo definidos antes da entrada</li><li>Mais de 20 ativos monitorados</li></ul></div>
+      <div class="pillar rv"><span class="tag">LIVES E ACOMPANHAMENTO</span><h3>Você vê o Paulo operar ao vivo.</h3><p>Ele explica o porquê de cada operação, e você tira dúvida na hora.</p>
+        <ul><li>Lives operando ao vivo</li><li>Explicação simples, sem termo difícil</li><li>Comunidade de quem está começando</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTO -->
+<section class="block alt" id="momento">
+  <div class="wrap">
+    <span class="eyebrow rv">Dois caminhos</span>
+    <h2 class="rv">Escolha pelo seu momento.</h2>
+    <p class="sub rv">Toque na frase que mais parece com você.</p>
+    <div class="moments rv">
+      <button class="moment" data-p="alpha">Nunca operei e quero começar</button>
+      <button class="moment" data-p="expert">Já operei e perdi dinheiro</button>
+      <button class="moment" data-p="expert">Quero aprender a operar sozinho</button>
+      <button class="moment" data-p="alpha">Quero acompanhar sem ficar na tela</button>
+    </div>
+    <div class="paths">
+      <div class="path rv" id="p-alpha"><span class="badge">Indicado para você</span>
+        <span class="kind">PARA QUEM ESTÁ COMEÇANDO</span><h3>Alpha Dólar</h3><div class="price">Entrada gratuita</div>
+        <p class="for">Para quem nunca operou e quer começar acompanhando um trader.</p>
+        <ul><li>Copy Trade, inclusive 24h</li><li>Automação</li><li>IA de análise e execução</li><li>Lives ao vivo</li></ul>
+        <a class="btn btn-primary" href="https://app.alphadolar.com/auth">Criar conta grátis →</a></div>
+      <div class="path rv" id="p-expert"><span class="badge">Indicado para você</span>
+        <span class="kind">PARA QUEM JÁ TENTOU</span><h3>Trader Expert</h3><div class="price">Mentoria</div>
+        <p class="for">Para quem já tentou, perdeu e quer aprender a operar com método próprio.</p>
+        <ul><li>Metodologia própria de leitura gráfica</li><li>Indicadores personalizados</li><li>Ferramenta de IA que lê e filtra as entradas</li><li>Automação e acompanhamento</li></ul>
+        <a class="btn btn-ghost" href="https://ig.me/m/opaulovillarinho">Falar com a equipe (manda EXPERT) →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANÇA -->
+<section class="block">
+  <div class="wrap">
+    <div class="trust rv">
+      <div class="shield">TRANSPA-<br>RÊNCIA<br>ACIMA DE<br>TUDO</div>
+      <div>
+        <h2>Você vê tudo o que acontece com o seu dinheiro.</h2>
+        <p class="muted">A confiança vem de enxergar o processo, não de promessa.</p>
+        <ul>
+          <li>Você vê cada operação</li>
+          <li>O dinheiro fica na corretora, em seu nome</li>
+          <li>Você saca quando quiser</li>
+          <li>Ninguém da equipe vai te pedir Pix ou senha</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="block alt" id="como-funciona">
+  <div class="wrap">
+    <span class="eyebrow rv">Como funciona</span>
+    <h2 class="rv">Do cadastro à primeira operação.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><div><h3>Cadastro no Alpha</h3><p>Grátis, em poucos minutos.</p></div></div>
+      <div class="step rv"><div class="num">2</div><div><h3>Cadastro na corretora</h3><p>A gente mostra o passo a passo, tela por tela.</p></div></div>
+      <div class="step rv"><div class="num">3</div><div><h3>Depósito</h3><p>Feito por você, direto na sua conta da corretora.</p></div></div>
+      <div class="step rv"><div class="num">4</div><div><h3>Conexão ao Copy Trade</h3><p>Sua conta passa a acompanhar as operações, com stop e alvo definidos.</p></div></div>
+      <div class="step rv"><div class="num">5</div><div><h3>Lives</h3><p>Você acompanha o Paulo operando e entende o que está acontecendo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow rv">Perguntas que todo mundo faz</span>
+    <h2 class="rv">Sem letra miúda.</h2>
+    <div class="faq rv">
+      <details><summary>Isso é golpe?</summary><p>Golpe pede Pix na conta de alguém e promete lucro garantido. Aqui o depósito é feito na corretora, em seu nome, e ninguém promete lucro. Você vê cada operação.</p></details>
+      <details><summary>Preciso entender de trade para começar?</summary><p>Não. O Copy Trade acompanha as operações do trader e as lives explicam o que está acontecendo, em linguagem simples.</p></details>
+      <details><summary>Quanto preciso depositar?</summary><p>O valor mínimo é definido pela corretora. Comece com o que você pode deixar no mercado sem apertar as contas do mês.</p></details>
+      <details><summary>Posso perder dinheiro?</summary><p>Sim. Operar no mercado envolve risco de perda do capital investido. Por isso a gestão de risco vem primeiro: stop e alvo definidos antes de cada entrada.</p></details>
+      <details><summary>Meu dinheiro fica com quem?</summary><p>Na corretora, em uma conta no seu nome.</p></details>
+      <details><summary>Posso sacar quando quiser?</summary><p>O saque é feito por você, direto na corretora.</p></details>
+      <details><summary>O que é Copy Trade, em uma frase?</summary><p>É a sua conta repetindo, automaticamente, as operações de um trader mais experiente.</p></details>
+      <details><summary>Qual a diferença entre o Alpha Dólar e o Trader Expert?</summary><p>O Alpha é a porta de entrada gratuita, para acompanhar. O Trader Expert é a mentoria, para quem quer aprender a operar com método próprio.</p></details>
+      <details><summary>Funciona de madrugada?</summary><p>Sim. O Copy Trade funciona inclusive 24h.</p></details>
+      <details><summary>O Paulo garante lucro?</summary><p>Não. Ninguém pode garantir lucro no mercado. Desconfie de quem garante.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final alt">
+  <div class="wrap">
+    <span class="eyebrow">Comece pelo começo</span>
+    <h2>Comece de graça e veja como funciona.</h2>
+    <p class="sub" style="margin:0 auto">Crie sua conta, conecte à corretora e acompanhe as operações. Se tiver dúvida, chama a gente.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://app.alphadolar.com/auth">Criar minha conta grátis →</a>
+      <a class="btn btn-ghost" href="https://ig.me/m/opaulovillarinho">Prefiro falar no direct</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Alpha Dólar · Villar Capital Tecnologia e Educação LTDA · Resende/RJ</div>
+    <div class="risk">Operar no mercado envolve risco de perda do capital investido. Resultado passado não garante resultado futuro.</div>
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// calculator
+const sal=document.getElementById('sal'),usd=document.getElementById('usd'),src=document.getElementById('src'),
+      manual=document.getElementById('manual'),rateIn=document.getElementById('rate');
+let rate=null;
+const brl=n=>n.toLocaleString('pt-BR');
+const parse=s=>Number(String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''))||0;
+function calc(){
+  const v=parse(sal.value);
+  if(!rate){usd.textContent='US$ —';return}
+  usd.textContent='US$ '+Math.round(v/rate).toLocaleString('pt-BR');
+}
+sal.addEventListener('input',()=>{const v=parse(sal.value);sal.value=v?brl(v):'';calc()});
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{sal.value=brl(+b.dataset.v);calc()});
+function minWage(){
+  const h=Math.round(1621/rate),b=document.getElementById('barHoje');
+  document.getElementById('minHoje').textContent='US$ '+h;
+  b.dataset.w=Math.min(100,h/290*100).toFixed(1);
+  if(b.closest('.rv').classList.contains('in'))b.style.width=b.dataset.w+'%';
+  document.getElementById('minTxt').textContent=h<290
+    ?'Em reais, o salário mínimo mais que triplicou. Em dólar, ele vale menos do que valia em 2010.'
+    :'Em reais, o salário mínimo mais que triplicou. Em dólar, ficou praticamente no mesmo lugar.';
+}
+rateIn.addEventListener('input',()=>{const r=parseFloat(rateIn.value.replace(',','.'));if(r>0){rate=r;calc();minWage()}});
+fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL').then(r=>r.json()).then(d=>{
+  const q=d.USDBRL;rate=parseFloat(q.bid);
+  const t=new Date(q.create_date.replace(' ','T'));
+  src.textContent='Cotação: R$ '+rate.toFixed(2).replace('.',',')+' por dólar, em '+t.toLocaleDateString('pt-BR')+' às '+t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (AwesomeAPI).';
+  calc();minWage();
+}).catch(()=>{src.style.display='none';manual.style.display='block'});
+
+// moment selector
+const pa=document.getElementById('p-alpha'),pe=document.getElementById('p-expert');
+document.querySelectorAll('.moment').forEach(m=>m.onclick=()=>{
+  document.querySelectorAll('.moment').forEach(x=>x.classList.remove('on'));m.classList.add('on');
+  const on=m.dataset.p==='alpha'?pa:pe,off=on===pa?pe:pa;
+  on.classList.add('hl');on.classList.remove('dim');off.classList.remove('hl');off.classList.add('dim');
+});
+</script>
+</body>
+</html>
