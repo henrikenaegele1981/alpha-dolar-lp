@@ -54,7 +54,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .proof span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
 
 /* hero visual */
-.stage{position:relative;height:520px}
+.stage{position:relative;height:660px;perspective:1100px}
 .note-card{position:absolute;width:300px;height:140px;border-radius:14px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);font-family:"JetBrains Mono",monospace;overflow:hidden}
 .note-card .big{font-family:"Inter Tight";font-weight:900;font-size:44px;line-height:1}
 .note-card .lbl{font-size:10px;letter-spacing:.16em;opacity:.8}
@@ -62,7 +62,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .note-usd{background:linear-gradient(135deg,#1E6B45,#0F4A2E);color:#D9F7E5;top:110px;left:60px;transform:rotate(-3deg);animation:floatB 7s ease-in-out infinite;border:1px solid rgba(255,255,255,.12)}
 .note-card .seal{position:absolute;right:16px;top:16px;width:58px;height:58px;border-radius:50%;border:2px solid currentColor;opacity:.35;display:grid;place-items:center;font-family:"Inter Tight";font-weight:900;font-size:22px}
 .note-card .serial{position:absolute;left:18px;bottom:14px;font-size:10px;letter-spacing:.12em;opacity:.7}
-.phone{position:absolute;right:10px;top:20px;width:250px;height:480px;border-radius:36px;background:#0B1226;border:8px solid #18223F;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px #273563;transform:rotate(5deg);animation:floatC 8s ease-in-out infinite;overflow:hidden}
+.phone-wrap{position:absolute;right:0;top:10px;animation:floatC 8s ease-in-out infinite}
+.phone{position:relative;width:310px;height:636px;border-radius:44px;background:#0B1226;border:9px solid #18223F;box-shadow:0 50px 90px -24px rgba(0,0,0,.85),0 0 0 1px #2C3C70,0 0 60px -10px rgba(47,123,255,.35);transform:rotate(4deg);transition:transform .25s ease-out;overflow:hidden;cursor:grab;will-change:transform}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:86px;height:22px;border-radius:12px;background:#05080F;z-index:3}
+.phone .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.18),transparent 45%);mix-blend-mode:screen;transition:background .1s}
 .phone .screen{padding:20px 14px;height:100%;background:linear-gradient(180deg,#0B1530,#071023)}
 .phone .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:12px}
 .phone .pair{font-family:"JetBrains Mono";font-weight:700;font-size:15px}
@@ -84,7 +88,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 @keyframes pulse{50%{opacity:.3}}
 @keyframes floatA{50%{transform:rotate(-9deg) translateY(-10px)}}
 @keyframes floatB{50%{transform:rotate(-3deg) translateY(8px)}}
-@keyframes floatC{50%{transform:rotate(5deg) translateY(-12px)}}
+@keyframes floatC{50%{transform:translateY(-12px)}}
 
 /* features */
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
@@ -227,8 +231,8 @@ footer .risk{margin-top:12px;font-style:italic}
   .hero-grid,.about,.calc,.paths,.trust{grid-template-columns:1fr}
   .features{grid-template-columns:1fr 1fr}
   .pillars,.truths{grid-template-columns:1fr}
-  .stage{height:440px;max-width:420px;margin:0 auto;width:100%}
-  .phone{width:210px;height:410px;right:0}
+  .stage{height:560px;max-width:440px;margin:0 auto;width:100%}
+  .phone{width:250px;height:514px;border-radius:38px}
   .note-card{width:240px;height:120px}
   .note-card .big{font-size:36px}
   .trust{padding:30px}.trust ul{grid-template-columns:1fr}
@@ -244,12 +248,9 @@ footer .risk{margin-top:12px;font-style:italic}
   .stats{grid-template-columns:1fr 1fr 1fr}
   .stat b{font-size:24px}
   .hero{padding-top:44px}
-  .stage{height:400px}
-  .phone{width:190px;height:380px}
+  .stage{height:500px}
+  .phone{width:220px;height:452px;border-radius:34px;border-width:7px}
   .note-card{width:210px;height:110px}
-  .phone .screen{padding:16px 10px}
-  .chart{height:100px}
-  .check{font-size:10.5px;padding:7px 8px;gap:6px}
   .stamp{right:auto;left:0;bottom:30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.check{opacity:1;transform:none}.stamp{opacity:1;transform:rotate(-14deg)}.chart path.line{stroke-dashoffset:0}}
@@ -301,21 +302,10 @@ footer .risk{margin-top:12px;font-style:italic}
           <div class="seal">$</div>
           <div class="serial">USD · RENDA EM DÓLAR</div>
         </div>
-        <div class="phone">
-          <div class="screen">
-            <div class="top"><span>Alpha Dólar</span><span class="live">ao vivo</span></div>
-            <div class="pair">EUR/USD</div>
-            <div class="muted" style="font-size:11px;margin-bottom:10px">Copy Trade · conta na corretora</div>
-            <svg class="chart" viewBox="0 0 220 150" preserveAspectRatio="none">
-              <line class="alvo" x1="0" y1="28" x2="220" y2="28"/><text x="168" y="22" fill="#22C55E">ALVO</text>
-              <line class="stop" x1="0" y1="118" x2="220" y2="118"/><text x="170" y="132" fill="#F26B6B">STOP</text>
-              <path class="line" d="M0 100 L18 92 L32 98 L48 84 L62 88 L80 70 L96 76 L112 62 L128 66 L146 52 L160 58 L178 44 L196 48 L220 36"/>
-            </svg>
-            <div class="checks">
-              <div class="check"><b>✓</b> Operação copiada</div>
-              <div class="check"><b>✓</b> Stop definido antes da entrada</div>
-              <div class="check"><b>✓</b> Alvo definido antes da entrada</div>
-            </div>
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <img src="app_tela.jpg" alt="Tela do Alpha Dólar: gráfico ao vivo, criar operação e histórico de operações">
+            <div class="glare" id="glare"></div>
           </div>
         </div>
         <div class="stamp">COPY TRADE<br>CONECTADO</div>
@@ -587,6 +577,15 @@ document.querySelectorAll('.moment').forEach(m=>m.onclick=()=>{
   const on=m.dataset.p==='alpha'?pa:pe,off=on===pa?pe:pa;
   on.classList.add('hl');on.classList.remove('dim');off.classList.remove('hl');off.classList.add('dim');
 });
+
+// phone tilt
+const stage=document.querySelector('.stage'),ph=document.getElementById('phone'),gl=document.getElementById('glare');
+function tilt(x,y){const r=stage.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
+  ph.style.transform=`rotate(4deg) rotateY(${px*28}deg) rotateX(${-py*22}deg) scale(1.03)`;
+  gl.style.setProperty('--gx',(px+.5)*100+'%');gl.style.setProperty('--gy',(py+.5)*100+'%')}
+stage.addEventListener('mousemove',e=>tilt(e.clientX,e.clientY));
+stage.addEventListener('touchmove',e=>{const t=e.touches[0];tilt(t.clientX,t.clientY)},{passive:true});
+['mouseleave','touchend'].forEach(ev=>stage.addEventListener(ev,()=>{ph.style.transform='';gl.style.removeProperty('--gx');gl.style.removeProperty('--gy')}));
 </script>
 </body>
 </html>
